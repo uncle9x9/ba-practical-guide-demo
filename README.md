@@ -1,4 +1,5 @@
 # Willow & Tide returns/exchanges — BA/SA review draft
+[繁體中文](./README.zh-Hant.md) · [Chapter 10: User Stories / AC](./chapter-10-user-stories.md) · [Chapter 11: Validation / UAT](./chapter-11-validation-uat.md)
 
 > **Fictional training case only. This is not a real company policy.** This draft uses only the supplied case facts and does not resolve open policy or process decisions. The cited source materials have not been independently reviewed; see the source hints below for human verification.
 

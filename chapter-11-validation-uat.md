@@ -1,58 +1,59 @@
-# Chapter 11｜Requirements Validation & UAT 示範草稿
+# Chapter 11 | Requirements Validation & UAT Demonstration Draft
+[繁體中文](./chapter-11-validation-uat.zh-Hant.md)
 
-> **虛構訓練示範，不是 真實公司 政策。**本文件以 [README.md](./README.md) 和 [Chapter 10 User Stories／AC](./chapter-10-user-stories.md) 為輸入。README 提及的原案例與 Exercise Pack 未經獨立核實；沒有正式 BRD。示範假設及待確認規則不是已批准需求。**UAT-01 至 UAT-10 全部未執行；沒有測試通過，也沒有任何人審批。**
+> **Fictional training example, not real company policy.** This document uses [README.md](./README.md) and [Chapter 10 User Stories / AC](./chapter-10-user-stories.md) as inputs. The original case and Exercise Pack mentioned in the README have not been independently verified; there is no formal BRD. Demonstration assumptions and rules awaiting confirmation are not approved requirements. **UAT-01 through UAT-10 have not been executed; no test has passed and no one has signed off.**
 
-**依據與限制：**本草稿以 [README.md](./README.md) 和上一輪生成的三條 Story／AC 為輸入。README 說明這是虛構訓練案例，且提及的案例與 Exercise Pack 未經獨立核實。沒有提供正式 BRD、原案例或實際系統規格；以下不代表已核實來源、正式需求、系統測試結果或審批結果，也不是 真實公司 政策。
+**Basis and limitations:** This draft uses [README.md](./README.md) and the three Story / ACs generated in the preceding chapter. The README describes a fictional training case; the case and Exercise Pack have not been independently verified. No formal BRD, original case or actual system specification was supplied. The following is not a verified source, formal requirement, system test result, sign-off or real company policy.
 
-**標記：**「README 依據」代表草稿明示內容；「示範假設」代表為了演練而暫用的系統行為或紀錄方式，仍需確認。**所有案例均為未執行。**
+**Labels:** “README basis” means content explicit in the draft; “demonstration assumption” means temporary system behaviour or recording used for the exercise and still requiring confirmation. **All cases are unexecuted.**
 
-## 1）BA、SA、QA 討論的 Gap／矛盾／不可測處
+## 1) Gaps, contradictions and untestable items for BA, SA and QA
 
-| 討論項目 | BA 需確認 | SA 需確認 | QA 需確認 | 目前影響 |
+| Topic | BA to confirm | SA to confirm | QA to confirm | Current impact |
 |---|---|---|---|---|
-| Policy v0.3 適用性 | 14 個日曆日的起訖算法、邊界日是否包含，以及條件是否已核准 | 送達日期、商品狀態、標籤、final-sale 資料來源及缺值表達 | 無法設計具確定通過／失敗結果的日期邊界測試 | README 僅列條件，來源尚未核實；邊界案例待決 |
-| 資格判斷及例外 | 誰評估資格、誰批准例外；不合資格和資料不明分別如何處理 | 角色、狀態、人工處理紀錄如何表示 | 缺證據、條件不符、條件有歧義時的預期結果 | README 指定人工審查，但未定義決策角色與 disposition |
-| 申請範圍 | one-brand、one-order 的實際限制；不符合時應拒絕、拆分還是採其他方式 | 多品牌／多訂單資料如何輸入或驗證 | 無法制定多品牌／多訂單輸入的通過標準 | 草稿提到此範圍；輸入驗證方式屬示範假設，尚未確認 |
-| Inspection、release、Finance | 「release」的業務意義及交接方式；退款決策與其他步驟的關係 | 如何記錄檢查及 Finance 決策；是否有任何狀態依賴 | 只能驗證「檢查須先於 release」；無法判定其他先後關係 | README 明示檢查先於 release、Finance 負責退款；其餘時序未定 |
-| 庫存 snapshot、reservation | snapshot 的來源、新鮮度；是否存在 reservation／hold、期限及換貨確認流程 | snapshot 如何顯示，何種資料能支持可用性判斷 | 無法測試 reservation 或新鮮度規則；不得把 snapshot 當 reservation | README 明示 snapshot 不等於 reservation；有貨不保證，無貨 fallback 未定 |
-| UAT 執行條件 | 測試資料及 UAT 範圍 | 測試環境、可用功能及操作角色 | 測試帳號、資料、缺陷記錄與通過標準 | 未提供正式 BRD、系統、環境或可執行設定；本表僅為案例草稿 |
+| Policy v0.3 applicability | How are the 14 calendar days counted; are boundaries inclusive; have the conditions been approved? | Sources and fallback values for delivery date, item condition, tags and final-sale status | Boundary-date tests with definite pass/fail outcomes cannot yet be designed | README lists conditions only; the source is unverified and boundary cases await decision |
+| Eligibility and exceptions | Who assesses eligibility and approves exceptions? How are ineligible and unclear cases handled respectively? | How are roles, statuses and human-review records represented? | Expected outcomes for missing data, unmet conditions and disputed conditions | README directs unclear cases to human review but does not define a rejection disposition |
+| Application scope | Actual one-brand, one-order restriction; whether nonconforming requests are rejected, split or handled otherwise | How multi-brand / multi-order data is entered or validated | No pass criteria can be fixed for multi-brand / multi-order input | The draft describes the scope; input validation is a demonstration assumption, not confirmed |
+| Inspection, release and Finance | Business meaning and handoff for “release”; relationship between refund decisions and other steps | How inspection and Finance decisions are recorded; any status dependencies | Only “inspection precedes release” can be checked; other ordering cannot be determined | README states inspection precedes release and Finance owns refunds; other timing is unresolved |
+| Inventory snapshot and reservation | Source and freshness of snapshot; whether reservation / hold exists, its duration and exchange-confirmation process | How snapshot is shown and what data supports availability decisions | Cannot test reservation or freshness rules; do not treat snapshot as reservation | README says snapshot is not a reservation; stock is not guaranteed and the no-stock fallback is unresolved |
+| UAT execution conditions | Test data and UAT scope | Test environment, available functions and operator roles | Test accounts, data, defect records and pass criteria | No formal BRD, system, environment or executable setup supplied; this table is a draft only |
 
-## 2）UAT 測試案例
+## 2) UAT test cases
 
-> 「預期結果」是建議驗收觀察點；標為待確認的項目不得據此判定系統通過或失敗。
+> “Expected results” are proposed observation points. Items marked as awaiting confirmation must not be used to infer a system pass or failure.
 
-| ID | 關聯 Story／AC | 前置條件 | 步驟 | 預期結果 | 依據／假設 | 狀態 |
+| ID | Related Story / AC | Preconditions | Steps | Expected result | Basis / assumption | Status |
 |---|---|---|---|---|---|---|
-| UAT-01 | Story 1／AC1.1 | 測試申請人可建立申請；有一品牌、一訂單及申請類型資料 | 建立一筆退貨申請，再建立一筆換貨申請；檢視兩筆紀錄 | 各紀錄呈現一個品牌、一筆訂單及正確的申請類型 | **README 依據：**申請需收集 one-brand、one-order 資料及類型。**示範假設：**系統以欄位保存資料 | 未執行 |
-| UAT-02 | Story 1／AC1.2 | 有一筆距送達日 7 個日曆日的申請；測試資料標示商品未使用、有原標籤、非 final-sale | 開啟資格評估畫面 | 畫面呈現三項草稿條件及 14 日條件供人工評估；不因資料符合而自動批准 | **README 依據：**條件及人工資格審查。**示範假設：**系統能展示欄位資料；不驗證政策真實性 | 未執行 |
-| UAT-03 | Story 1／AC1.3 | 申請缺少送達日或商品條件證據 | 人員開啟並評估申請 | 顯示資料不足／待人工處理；不自動推定批准或拒絕 | **README 依據：**不明確案件交由人工審查，不推論為拒絕。**示範假設：**系統有待處理狀態 | 未執行 |
-| UAT-04 | Story 1／AC1.1；範圍待確認 | 輸入資料涉及多個品牌或多筆訂單 | 嘗試建立申請，觀察系統如何處理 | **預期結果待 BA／SA 確認：**README 未說明應拒絕、拆分或如何保存；不得假定其中一種為正確結果 | **README 依據：**流程描述 one-brand、one-order。**示範假設：**輸入驗證方式未定 | 未執行（規則待確認） |
-| UAT-05 | Story 2／AC2.1 | 退貨案件尚無已完成的倉庫檢查 | 嘗試執行 release | 不允許在檢查完成前 release，並能辨識檢查尚未完成 | **README 依據：**檢查必須先於 release。**示範假設：**系統可阻止操作並顯示原因 | 未執行 |
-| UAT-06 | Story 2／AC2.2、AC2.3 | 退貨案件的檢查、release 與退款決策狀態可被檢視 | 查看退款決策欄位及流程狀態；嘗試判讀其與檢查、release 的關係 | 能識別退款決策由 Finance 負責；不依本案例草稿推定退款決策與檢查或 release 的先後依賴 | **README 依據：**Finance 負責退款決策，但相對時序未定。**示範假設：**畫面可呈現負責方 | 未執行 |
-| UAT-07 | Story 3／AC3.1、AC3.2 | 換貨案件的 snapshot 顯示有庫存 | 查詢並查看結果及後續狀態 | 結果不標示為已預留或保證供貨；後續不自動確認換貨 | **README 依據：**snapshot 不是 reservation，有貨不保證，確認流程未定。**示範假設：**以人工處理狀態呈現 | 未執行 |
-| UAT-08 | Story 3／AC3.1、AC3.2；新鮮度待確認 | 測試資料提供一筆被標記為過期的 snapshot | 以該 snapshot 檢視換貨結果 | 不得把 snapshot 呈現為 reservation 或保證供貨；如何識別過期資料及是否阻止後續處理，**預期結果待確認** | **README 依據：**snapshot 不保證供貨。**示範假設：**測試資料可標記 snapshot 過期；新鮮度規則未定 | 未執行（規則待確認） |
-| UAT-09 | Story 3／AC3.3 | 換貨案件的 snapshot 顯示無庫存 | 查詢並查看系統提出的後續處理 | 不自動取消、改為退款或選擇其他缺貨方案；缺貨後續處理保持待確認 | **README 依據：**缺貨 fallback 未定。**示範假設：**系統不自動選擇處置 | 未執行 |
-| UAT-10 | Story 1／AC1.2；日期邊界待確認 | 測試資料的送達日期落在「第 14 個日曆日」邊界 | 執行資格評估並記錄畫面結果 | **不能據現有資料判定應符合或不符合。**需先確認邊界計算，再制定可判定的預期結果 | **README 依據：**提及 14 個日曆日內。**待確認：**計算方式及是否包含邊界日 | 未執行（規則待確認） |
+| UAT-01 | Story 1 / AC1.1 | A test applicant can create requests; one brand, one order and request-type data exist | Create a return request, then an exchange request; examine both records | Each record shows one brand, one order and the correct request type | **README basis:** Collect one-brand, one-order data and type. **Demonstration assumption:** The system only records these fields | Not executed |
+| UAT-02 | Story 1 / AC1.2 | A request was delivered seven calendar days ago; test data indicates an unused item with original tags, not final-sale | Open the eligibility assessment screen | Show the three draft conditions and the 14-day condition for human assessment; do not automatically approve because data fits | **README basis:** Conditions and human eligibility assessment. **Demonstration assumption:** The system displays fields only, not validate the policy's authenticity | Not executed |
+| UAT-03 | Story 1 / AC1.3 | The request lacks a delivery date or the item condition is unclear | Staff open and assess the request | Show insufficient information / pending human processing; do not automatically infer approval or rejection | **README basis:** Unclear cases go to human review; rejection is not inferred. **Demonstration assumption:** The system has a pending status | Not executed |
+| UAT-04 | Story 1 / AC1.1; scope awaiting confirmation | Input involves multiple brands or orders | Try to create a request and observe how the system handles it | **Expected result awaits BA / SA confirmation:** README does not say whether to reject, split or save; no one outcome may be assumed correct | **README basis:** The process describes one-brand, one-order. **Demonstration assumption:** Input validation is undecided | Not executed (rule awaiting confirmation) |
+| UAT-05 | Story 2 / AC2.1 | Return case has no completed warehouse inspection | Attempt release | Release is not permitted before inspection completes; indicate that inspection is incomplete | **README basis:** Inspection precedes release. **Demonstration assumption:** The system can block the operation and show the reason | Not executed |
+| UAT-06 | Story 2 / AC2.2, AC2.3 | Inspection, release and refund decision states for a return case can be viewed | View refund decision authority and workflow states; try to determine their relationship with inspection and release | Clearly identify Finance as responsible for refund decisions; do not infer the relative ordering of refund decisions and inspection or release from this scenario | **README basis:** Finance owns refund decisions, but relative timing is unresolved. **Demonstration assumption:** The screen can display authority | Not executed |
+| UAT-07 | Story 3 / AC3.1, AC3.2 | An exchange case's snapshot shows stock | Query and view the result and subsequent status | The result is not marked as reserved or guaranteed for fulfilment; the exchange is not automatically confirmed | **README basis:** A snapshot is not a reservation, stock is not guaranteed and the confirmation process is unresolved. **Demonstration assumption:** Show a pending-human-processing status | Not executed |
+| UAT-08 | Story 3 / AC3.1, AC3.2; freshness awaiting confirmation | Test data supplies a snapshot marked stale | Use that snapshot to inspect the exchange result | Do not show the snapshot as a reservation or guaranteed fulfilment; how stale data is flagged and whether it blocks later processing **await confirmation** | **README basis:** A snapshot does not guarantee fulfilment. **Demonstration assumption:** Test data can mark a snapshot stale; freshness rules are not defined | Not executed (rule awaiting confirmation) |
+| UAT-09 | Story 3 / AC3.3 | An exchange case's snapshot shows no stock | Query and view the system's subsequent handling | Do not automatically cancel, change to a refund or choose another stockout fallback; later handling awaits confirmation | **README basis:** The stockout fallback is unresolved. **Demonstration assumption:** The system does not automatically choose a disposition | Not executed |
+| UAT-10 | Story 1 / AC1.2; date boundary awaiting confirmation | Test delivery date falls on the “14th calendar day” boundary | Perform eligibility assessment and record the screen result | **Do not infer that either result is compliant or non-compliant.** Confirm boundary calculation first, then decide a testable expected result | **README basis:** Within 14 calendar days is mentioned. **Awaiting confirmation:** Calculation and whether the boundary day is inclusive | Not executed (rule awaiting confirmation) |
 
-## 3）需求追溯摘要
+## 3) Requirements traceability summary
 
-| 需求／來源 | 對應 Story／AC | UAT 覆蓋 | 未覆蓋或待確認 |
+| Requirement / source | Related Story / AC | UAT coverage | Not covered or awaiting confirmation |
 |---|---|---|---|
-| 收集單一品牌、單一訂單及申請類型 | Story 1／AC1.1 | UAT-01、UAT-04 | 多品牌／多訂單如何處理未定 |
-| Policy v0.3 資格條件及人工評估 | Story 1／AC1.2、AC1.3 | UAT-02、UAT-03、UAT-10 | 正式政策來源、證據、邊界日算法及決策角色未確認 |
-| 倉庫檢查必須先於 release | Story 2／AC2.1 | UAT-05 | 「release」定義、交接和紀錄方式未確認 |
-| Finance 負責退款決策 | Story 2／AC2.2、AC2.3 | UAT-06 | 時序、退款方法、規則及時程未定；未測試退款金額或退款結果 |
-| Snapshot 不等於 reservation；有貨不保證 | Story 3／AC3.1、AC3.2 | UAT-07、UAT-08 | snapshot 來源、新鮮度、reservation／hold 規則未定 |
-| 無庫存時處置 | Story 3／AC3.3 | UAT-09 | fallback 與換貨確認流程未定 |
-| 通知、稽核紀錄、運費及升級路徑 | 本輪故事未定義 | 無 | README 列為未決事項；尚無可追溯 AC 或可判定 UAT 案例 |
+| Collect one brand, one order and request type | Story 1 / AC1.1 | UAT-01, UAT-04 | Handling of multiple brands / orders is undecided |
+| Policy v0.3 eligibility conditions and human assessment | Story 1 / AC1.2, AC1.3 | UAT-02, UAT-03, UAT-10 | Formal policy source, evidence, boundary calculation and decision roles unconfirmed |
+| Warehouse inspection must precede release | Story 2 / AC2.1 | UAT-05 | Definition, handoff and recordkeeping for “release” unconfirmed |
+| Finance owns refund decisions | Story 2 / AC2.2, AC2.3 | UAT-06 | Timing, refund method, rules and schedule unresolved; refund amount or outcome not tested |
+| Snapshot is not a reservation; stock is not guaranteed | Story 3 / AC3.1, AC3.2 | UAT-07, UAT-08 | Snapshot source and freshness, reservation / hold rules unresolved |
+| Handling when no stock is available | Story 3 / AC3.3 | UAT-09 | Fallback and exchange confirmation process unresolved |
+| Notifications, audit records, shipping and escalation | Not defined in these stories | None | README lists them as open; no traceable AC or determinable UAT case yet |
 
-## 4）Peer Review 清單
+## 4) Peer review checklist
 
-- [ ] 每項驗收條件是否能追溯到 README 明示內容，或明確標成示範假設？
-- [ ] 是否避免把虛構訓練素材描述為正式 BRD、已核實案例、真實公司 政策或已簽核需求？
-- [ ] 是否把「未決」和「不合資格／拒絕」分開，沒有替人工審查者做決定？
-- [ ] 是否避免將庫存 snapshot 描述為 reservation 或保證供貨？
-- [ ] 是否沒有自行決定 14 日邊界、批准人、release 定義、退款決策時序或退款規則？
-- [ ] 每個可判定案例是否具備足夠前置條件與可觀察結果？待確認案例是否明確標示？
-- [ ] 測試資料、角色、測試環境與缺陷記錄方式是否另行確認，而非在此草稿中假定？
-- [ ] 所有案例是否仍標為「未執行」，且沒有暗示測試通過或任何人已審批？
+- [ ] Can each acceptance criterion be traced to explicit README content, or is it clearly marked as a demonstration assumption?
+- [ ] Does the draft avoid presenting fictional training material as a formal BRD, verified case, real company policy or approved requirement?
+- [ ] Are “unresolved” and “ineligible / rejected” separated, without deciding for the human reviewer?
+- [ ] Does it avoid describing an inventory snapshot as a reservation or guaranteed fulfilment?
+- [ ] Has it avoided deciding the 14-day boundary, approver, release definition, refund decision timing or refund rules on its own?
+- [ ] Does each determinable case have sufficient preconditions and observable results? Are cases awaiting confirmation clearly marked?
+- [ ] Are test data, roles, environment and defect-recording methods to be confirmed separately rather than assumed here?
+- [ ] Are all cases still marked “not executed”, without implying any test passed or anyone signed off?

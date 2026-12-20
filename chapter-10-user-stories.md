@@ -1,129 +1,130 @@
-# Chapter 10｜Willow & Tide 退換貨流程：User Stories 與 Acceptance Criteria
+# Chapter 10 | Willow & Tide Returns and Exchanges: User Stories and Acceptance Criteria
+[繁體中文](./chapter-10-user-stories.zh-Hant.md)
 
-> **虛構訓練示範，不是 真實公司 政策。**本文件以 [README.md](./README.md) 為基線；README 提及的原案例與 Exercise Pack 未經獨立核實，且沒有正式 BRD。示範假設及待確認規則不是已批准需求。
+> **Fictional training demonstration, not real-company policy.** This document uses [README.md](./README.md) as its baseline. The original case and Exercise Pack mentioned in the README have not been independently verified, and no formal BRD exists. Demonstration assumptions and rules that require confirmation are not approved requirements.
 >
-> Chapter 11 驗證草稿：[chapter-11-validation-uat.md](./chapter-11-validation-uat.md)。
+> Chapter 11 validation draft: [chapter-11-validation-uat.md](./chapter-11-validation-uat.md).
 
-以下示範 User Story 與 Acceptance Criteria 的寫法。README 標示此案例為虛構訓練材料；其中提及的案例與 Exercise Pack 未經獨立核實。以下也不代表 真實公司 政策。
+The following demonstrates how to write User Stories and Acceptance Criteria. The README identifies this case as fictional training material; the case and Exercise Pack mentioned therein have not been independently verified. The following does not represent real-company policy.
 
-**標記：**「README 依據」是草稿明示內容；「示範假設」是為了讓驗收情境具體而暫作的系統或紀錄設計，不是已確認規則。
+**Labels:** "[README Basis]" is explicitly documented in the draft; "[Demonstration Assumption]" is a temporary system or record design made to make validation scenarios concrete and is not a confirmed rule.
 
-## User Story 1：建立申請並供人工評估
+## User Story 1: Create an Application for Human Evaluation
 
 **User Story**  
-身為退換貨申請人，我需要提交單一品牌、單一訂單的退貨或換貨申請，讓後續人員能按草稿列出的條件評估。
+As a returns or exchanges applicant, I need to submit a request for a single brand and a single order, so that subsequent personnel can evaluate it according to the conditions listed in the draft.
 
 ### Acceptance Criteria
 
 **AC1.1**
 
-- **Given** 申請人開始退貨或換貨申請，
-- **When** 建立申請紀錄，
-- **Then** 紀錄包含一個品牌、一筆訂單及申請類型（退貨或換貨）。
+- **Given** the applicant starts a return or exchange request,
+- **When** the application record is created,
+- **Then** the record includes one brand, one order, and the application type (return or exchange).
 
-**依據：** [README 依據] 草稿流程要求收集 one-brand、one-order 資料及申請類型。  
-**假設：** 系統以欄位保存這三項資料；欄位名稱與驗證方式尚未定義。
+**Basis:** [README Basis] The draft process requires the collection of one-brand, one-order data and the application type.  
+**Assumption:** The system stores these three items as fields; field names and validation methods have not been defined.
 
 **AC1.2**
 
-- **Given** 申請已建立，
-- **When** 人員進行資格評估，
-- **Then** 評估畫面呈現草稿列出的條件：送達後 14 個日曆日內、商品未使用且保留原標籤、非 final-sale。
+- **Given** the application has been created,
+- **When** personnel conduct the eligibility assessment,
+- **Then** the assessment screen presents the conditions listed in the draft: within 14 calendar days after delivery, the item has not been used and retains its original tags, and it is not final-sale.
 
-**依據：** [README 依據] 這些是草稿中的 Policy v0.3 條件，資格評估由人員處理。  
-**假設：** 畫面能展示條件供人員參考；不代表該草稿政策已核實，也不表示系統會自動批准或拒絕。
+**Basis:** [README Basis] These are the Policy v0.3 conditions in the draft, and eligibility assessment is handled by personnel.  
+**Assumption:** The screen can display the conditions for personnel reference; this does not mean the draft policy has been verified or that the system will automatically approve or reject the application.
 
 **AC1.3**
 
-- **Given** 申請資料不足或資格不明，
-- **When** 人員檢視申請，
-- **Then** 申請保留為待人工處理，不自動判定拒絕。
+- **Given** application information is insufficient or eligibility is unclear,
+- **When** personnel review the application,
+- **Then** the application remains pending human processing and is not automatically assigned a rejection outcome.
 
-**依據：** [README 依據] 不明確案件交由人工審查；草稿明示不得由不合資格或不明確推論出拒絕結果。  
-**假設：** 示範系統使用「待人工處理」標記；實際狀態名稱待定。
+**Basis:** [README Basis] Unclear cases are referred to human review; the draft explicitly states that an outcome of rejection must not be inferred from ineligibility or unclear information.  
+**Assumption:** The demonstration system uses a "Pending Human Processing" status; the actual status name has not yet been determined.
 
-## User Story 2：處理退貨檢查與退款決策
+## User Story 2: Handle Return Inspection and Refund Decisions
 
 **User Story**  
-身為退貨流程的作業人員，我需要遵守檢查與 release 的已知限制，並保留 Finance 的退款決策權責，避免系統替未確認的流程規則作決定。
+As an operations employee in the returns process, I need to follow known restrictions on inspection and release and preserve Finance's authority over the refund decision, to avoid the system making decisions for processes that have not been confirmed.
 
 ### Acceptance Criteria
 
 **AC2.1**
 
-- **Given** 退貨尚未完成倉庫檢查，
-- **When** 有人嘗試執行 release，
-- **Then** 系統不允許該 release，並指出檢查尚未完成。
+- **Given** the return has not completed warehouse inspection,
+- **When** someone attempts to execute release,
+- **Then** the system does not permit the release and indicates that inspection has not been completed.
 
-**依據：** [README 依據] 倉庫檢查必須先於 release。  
-**假設：** 系統能辨識「檢查完成」狀態，並阻止不符合條件的操作；狀態記錄方式待定。
+**Basis:** [README Basis] Warehouse inspection must occur before release.  
+**Assumption:** The system can recognize the "Inspection Completed" status and block an operation that does not meet the requirement; the method of recording the status has not been determined.
 
 **AC2.2**
 
-- **Given** 退款決策尚未記錄，
-- **When** 退貨流程顯示退款決策狀態，
-- **Then** 顯示該決策由 Finance 負責，且不得由系統自動填入退款決定。
+- **Given** the refund decision has not been recorded,
+- **When** the returns process displays the refund decision status,
+- **Then** it displays that Finance is responsible for the decision and does not allow the system to automatically populate a refund decision.
 
-**依據：** [README 依據] Finance 負責退款決策。  
-**假設：** 示範介面會顯示決策負責方及未決狀態；Finance 的實際權限、紀錄格式與後續流程待確認。
+**Basis:** [README Basis] Finance is responsible for the refund decision.  
+**Assumption:** The demonstration interface displays the decision owner and a not-yet-decided status; Finance's actual permissions, record format, and subsequent process are to be confirmed.
 
 **AC2.3**
 
-- **Given** 檢查、release 與退款決策狀態可能不同，
-- **When** 系統呈現或更新這些狀態，
-- **Then** 不自行設定退款決策相對於檢查或 release 的先後依賴。
+- **Given** the inspection, release, and refund decision statuses may differ,
+- **When** the system displays or updates these statuses,
+- **Then** it does not set a refund decision dependency relative to inspection or release on its own.
 
-**依據：** [README 依據] Finance 決策相對於檢查與 release 的時序仍待確認。  
-**假設：** 示範流程不加入尚未確認的自動排序或阻擋規則。
+**Basis:** [README Basis] The timing of the Finance decision relative to inspection and release has not yet been confirmed.  
+**Assumption:** The demonstration process does not add unconfirmed automatic sequencing or blocking rules.
 
-## User Story 3：處理換貨庫存資訊
+## User Story 3: Handle Exchange Inventory Information
 
 **User Story**  
-身為換貨申請人，我需要知道庫存查詢結果只是當下的快照，讓我不會把顯示有貨誤認為已保留商品。
+As an exchange applicant, I need to know that an inventory query result is only a current snapshot, so that I do not mistake displayed availability for an item that has been reserved.
 
 ### Acceptance Criteria
 
 **AC3.1**
 
-- **Given** 一筆換貨申請正在檢查庫存，
-- **When** 系統取得庫存 snapshot，
-- **Then** 將結果呈現為庫存快照，不標示為已保留或保證可供換貨。
+- **Given** an exchange application is checking inventory,
+- **When** the system obtains an inventory snapshot,
+- **Then** it presents the result as an inventory snapshot and does not mark it as reserved or guaranteed for exchange.
 
-**依據：** [README 依據] 草稿明確指出 snapshot 不是 reservation，顯示有貨也不保證可取得。  
-**假設：** 介面會加上清楚的提示文字；提示的具體措辭待確認。
+**Basis:** [README Basis] The draft explicitly states that a snapshot is not a reservation and that displayed availability does not guarantee availability.  
+**Assumption:** The interface includes clear explanatory text; the exact wording of the explanation has not been confirmed.
 
 **AC3.2**
 
-- **Given** snapshot 顯示有庫存，
-- **When** 系統呈現查詢結果，
-- **Then** 同時說明供貨不保證，並將後續步驟交由人工處理，而不自動確認換貨。
+- **Given** the snapshot shows inventory,
+- **When** the system presents the query result,
+- **Then** it also explains that availability is not guaranteed and routes subsequent steps to human processing instead of automatically confirming the exchange.
 
-**依據：** [README 依據] 有貨仍不保證，後續換貨確認流程未定。  
-**假設：** 「交由人工處理」以待處理狀態表示；負責角色與通知方式待確認。
+**Basis:** [README Basis] Availability still does not guarantee fulfillment, and the subsequent exchange confirmation process has not been determined.  
+**Assumption:** "Route to human processing" is represented by a pending status; the responsible role and notification method have not been confirmed.
 
 **AC3.3**
 
-- **Given** snapshot 顯示無庫存，
-- **When** 系統呈現查詢結果，
-- **Then** 不自行選擇替代方案，並將後續處理留待人工確認。
+- **Given** the snapshot shows no inventory,
+- **When** the system presents the query result,
+- **Then** it does not independently select an alternative and leaves subsequent handling for human confirmation.
 
-**依據：** [README 依據] 無庫存時的 fallback 尚未決定。  
-**假設：** 示範流程不自動取消、改款或轉為退款。
+**Basis:** [README Basis] The fallback when no inventory is available has not been decided.  
+**Assumption:** The demonstration process does not automatically cancel the application, change the item, or convert the request to a refund.
 
-## 例外情境
+## Exception Scenarios
 
-- **送達日期、商品狀態、標籤或 final-sale 資訊無法確認：** 交由人工審查；不推定批准或拒絕。**[README 依據]**
-- **庫存快照顯示有貨，但實際供貨不明：** 不將快照當成 reservation，也不確認換貨。**[README 依據]**
-- **庫存快照顯示無貨：** fallback 未定，不自行選擇處置。**[README 依據]**
-- **退款流程、release 或人工審查所需紀錄不完整：** 先保留未決，不推定期限、批准人或狀態先後關係。**[示範假設；處理方式待確認]**
+- **Delivery date, item condition, tags, or final-sale information cannot be confirmed:** Refer it to human review; do not infer approval or rejection. **[README Basis]**
+- **The inventory snapshot shows availability, but actual availability is unclear:** Do not treat the snapshot as a reservation and do not confirm the exchange. **[README Basis]**
+- **The inventory snapshot shows no availability:** The fallback has not been decided; do not independently choose a disposition. **[README Basis]**
+- **Records required for the refund process, release, or human review are incomplete:** Preserve the undecided status first; do not infer deadlines, approvers, or status sequencing. **[Demonstration Assumption; handling method to be confirmed]**
 
 ## Open Questions
 
-1. Policy v0.3 的適用範圍與文字是否已確認？「送達後 14 個日曆日內」如何計算起訖日？
-2. 誰負責初步資格判斷？例外由誰批准？如何證明送達日期、商品未使用、原標籤及 final-sale 狀態？
-3. 「release」在此流程中的確切意義、執行角色及交接方式為何？
-4. 檢查完成、release 與 Finance 退款決策的相對時序為何？目前草稿**未定義**其依賴或先後。
-5. 庫存 snapshot 的來源與更新頻率為何？是否有 reservation 或 hold？若有，其規則與期限為何？
-6. 無庫存時的換貨 fallback、換貨確認流程及負責角色為何？
-7. 退款方式、金額規則、時程、運費責任及退款相關通知為何？
-8. 申請、檢查及 Finance 決策需要哪些稽核紀錄、通知與升級路徑？
+1. Has the scope and wording of Policy v0.3 been confirmed? How should the start and end dates for "within 14 calendar days after delivery" be calculated?
+2. Who is responsible for the preliminary eligibility assessment? Who approves exceptions? How is delivery date, unused item condition, original tags, and final-sale status proven?
+3. What is the exact meaning of "release" in this process, and who performs it and how is the handoff carried out?
+4. What is the relative timing of inspection completion, release, and the Finance refund decision? The current draft **does not define** its dependencies or sequence.
+5. What is the source and update frequency of the inventory snapshot? Is there a reservation or hold? If so, what are the rules and time limits?
+6. What is the exchange fallback when no inventory is available, the exchange confirmation process, and the responsible role?
+7. What are the refund method, amount rules, timing, shipping-cost responsibility, and refund-related notifications?
+8. What audit records, notifications, and escalation paths are required for applications, inspections, and Finance decisions?
