@@ -1,0 +1,22 @@
+name: Content guard
+on: [push, pull_request, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check restricted terms
+        env:
+          RESTRICTED_TERMS: ${{ secrets.RESTRICTED_TERMS }}
+        shell: bash
+        run: |
+            set -euo pipefail
+            test -n "$RESTRICTED_TERMS" || { echo "::error::Restricted list unavailable"; exit 1; }
+            p=$(mktemp)
+            f=$(mktemp)
+            trap 'rm -f "$p" "$f"' EXIT
+            printf '%s\n' "$RESTRICTED_TERMS" > "$p"
+            git ls-files > "$f"
+            if git grep -I -i -F -q -f "$p" -- .; then echo "::error::Restricted content detected"; exit 1; else s=$?; [ "$s" -eq 1 ] || exit "$s"; fi
+            if grep -iFq -f "$p" "$f"; then echo "::error::Restricted filename detected"; exit 1; else s=$?; [ "$s" -eq 1 ] || exit "$s"; fi
